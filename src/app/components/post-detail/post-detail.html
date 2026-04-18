@@ -1,0 +1,39 @@
+<div class="container">
+
+  <div class="loading-wrapper" *ngIf="loading">
+    <div class="spinner"></div>
+    <p>Loading post...</p>
+  </div>
+
+  <div class="error-state" *ngIf="error">
+    ⚠️ {{ error }}
+  </div>
+
+  <div *ngIf="post && !loading" class="post-detail">
+    <span class="post-id-badge">Post #{{ post.id }}</span>
+    <h2>{{ post.title | titlecase }}</h2>
+    <div class="meta">
+      <span>👤 User {{ post.userId }}</span>
+      <span>💬 {{ comments.length }} Comments</span>
+    </div>
+    <p class="body-text">{{ post.body }}</p>
+
+    <h3>Comments ({{ comments.length }})</h3>
+
+    <div class="empty-state" *ngIf="comments.length === 0">
+      <div class="empty-icon">💬</div>
+      <p>No comments on this post.</p>
+    </div>
+
+    <div class="comment-card" *ngFor="let c of comments">
+      <strong>{{ c.name | titlecase }}</strong>
+      <span class="email">{{ c.email }}</span>
+      <p>{{ c.body }}</p>
+    </div>
+
+    <div style="margin-top: 2rem;">
+      <a routerLink="/posts" class="btn-secondary">← Back to Posts</a>
+    </div>
+  </div>
+
+</div>

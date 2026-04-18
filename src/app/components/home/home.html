@@ -1,0 +1,36 @@
+<div class="container">
+
+  <div class="hero">
+    <span class="hero-badge">⚡ LIVE API DATA</span>
+    <h1>JSONPlaceholder Dashboard</h1>
+    <p>Real-time data fetched from jsonplaceholder.typicode.com using Angular HttpClient</p>
+  </div>
+
+  <div class="loading-wrapper" *ngIf="loading">
+    <div class="spinner"></div>
+    <p>Fetching dashboard stats...</p>
+  </div>
+
+  <div class="error-state" *ngIf="error">
+    ⚠️ {{ error }}
+  </div>
+
+  <div class="stats-grid" *ngIf="stats && !loading">
+    <div class="stat-card">
+      <div class="stat-icon">📝</div>
+      <h2>{{ stats.posts }}</h2>
+      <p>Total Posts</p>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">👥</div>
+      <h2>{{ stats.users }}</h2>
+      <p>Total Users</p>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">💬</div>
+      <h2>{{ stats.comments }}</h2>
+      <p>Total Comments</p>
+    </div>
+  </div>
+
+</div>

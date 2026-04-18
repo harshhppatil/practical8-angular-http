@@ -1,0 +1,41 @@
+<div class="container">
+
+  <div class="page-header">
+    <h2>All Users</h2>
+    <span style="color: var(--gray-500); font-size: 0.9rem;">
+      {{ users.length }} result(s)
+    </span>
+  </div>
+
+  <input [value]="searchTerm"
+         (input)="onSearch($event.target.value)"
+         placeholder="Search by name or email..."
+         class="search-input" />
+
+  <div class="loading-wrapper" *ngIf="loading">
+    <div class="spinner"></div>
+    <p>Loading users...</p>
+  </div>
+
+  <div class="error-state" *ngIf="error">
+    ⚠️ {{ error }}
+  </div>
+
+  <div class="empty-state" *ngIf="!loading && users.length === 0">
+    <div class="empty-icon">👤</div>
+    <p>No users match your search.</p>
+  </div>
+
+  <div class="users-grid" *ngIf="!loading && users.length > 0">
+    <div class="user-card" *ngFor="let u of users">
+      <div class="user-avatar">{{ u.name.charAt(0) }}</div>
+      <h3>{{ u.name }}</h3>
+      <p class="username">@{{ u.username }}</p>
+      <p>✉️ {{ u.email }}</p>
+      <p>🏢 {{ u.company.name }}</p>
+      <p>📍 {{ u.address.city }}</p>
+      <a [href]="'https://' + u.website" target="_blank">🌐 {{ u.website }}</a>
+    </div>
+  </div>
+
+</div>

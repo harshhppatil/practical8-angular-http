@@ -1,0 +1,37 @@
+<!-- Demonstrates *ngFor over API data, routerLink with dynamic id -->
+<div class="container">
+
+  <div class="page-header">
+    <h2>All Posts</h2>
+    <a routerLink="/posts/create" class="btn-primary">+ New Post</a>
+  </div>
+
+  <input [(ngModel)]="searchTerm"
+         (input)="onSearch()"
+         placeholder="Search posts by title..."
+         class="search-input" />
+
+  <div class="loading-wrapper" *ngIf="loading">
+    <div class="spinner"></div>
+    <p>Loading posts...</p>
+  </div>
+
+  <div class="error-state" *ngIf="error">
+    ⚠️ {{ error }}
+  </div>
+
+  <div class="empty-state" *ngIf="!loading && posts.length === 0">
+    <div class="empty-icon">🔍</div>
+    <p>No posts match your search.</p>
+  </div>
+
+  <div class="posts-grid" *ngIf="!loading && posts.length > 0">
+    <div class="post-card" *ngFor="let post of posts">
+      <span class="post-id-badge">#{{ post.id }}</span>
+      <h3>{{ post.title | titlecase }}</h3>
+      <p>{{ post.body | slice:0:100 }}...</p>
+      <a [routerLink]="['/posts', post.id]" class="btn-link">Read More →</a>
+    </div>
+  </div>
+
+</div>
